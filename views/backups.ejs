@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Backups - Sistema ADPI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77);
+      min-height: 100vh;
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .container-box {
+      max-width: 1000px;
+      margin: auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .btn-restaurar {
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .btn-voltar {
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-box">
+  <h2>Backups do Sistema</h2>
+
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Arquivo</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% if (arquivos.length === 0) { %>
+        <tr>
+          <td colspan="2">Nenhum backup encontrado</td>
+        </tr>
+      <% } %>
+
+      <% arquivos.forEach(function(arquivo) { %>
+        <tr>
+          <td><%= arquivo %></td>
+          <td>
+            <a href="/restaurar/<%= arquivo %>" 
+               class="btn btn-success btn-restaurar"
+               onclick="return confirm('Tem certeza que deseja restaurar este backup?')">
+               Restaurar
+            </a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <a href="/" class="btn btn-secondary btn-voltar">Voltar</a>
+
+</div>
+
+</body>
+</html>

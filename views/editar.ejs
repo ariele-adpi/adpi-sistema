@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema ADPI - Editar Membro</title>
+</head>
+<body>
+
+  <h1><a href="/" style="text-decoration: none; color: black;">Sistema ADPI</a></h1>
+  <h2>Editar Membro</h2>
+
+  <form action="/atualizar/<%= id %>" method="POST">
+    <label>Nome:</label><br>
+    <input type="text" name="nome" value="<%= membro.nome %>"><br><br>
+
+    <label>Telefone:</label><br>
+    <input type="text" name="telefone" value="<%= membro.telefone %>"><br><br>
+
+    <label>Endereço:</label><br>
+    <input type="text" name="endereco" value="<%= membro.endereco %>"><br><br>
+
+    <button type="submit">Salvar Alterações</button>
+  </form>
+
+</body>
+</html>
+
+<h2>Editar Membro</h2>
+
+<form action="/atualizar/<%= id %>" method="POST">
+
+Nome:<br>
+<input type="text" name="nome" value="<%= membro.nome %>"><br><br>
+
+Telefone:<br>
+<input type="text" name="telefone" value="<%= membro.telefone %>"><br><br>
+
+Endereço:<br>
+<input type="text" name="endereco" value="<%= membro.endereco %>"><br><br>
+
+<button type="submit">Salvar Alterações</button>
+
+</form>

@@ -1,0 +1,50 @@
+<form action="/pre-cadastro-publico" method="POST" enctype="multipart/form-data">
+
+    <label>Foto</label>
+    <input type="file" name="foto" class="form-control mb-3">
+
+    <label>Nome completo</label>
+    <input type="text" name="nome" class="form-control mb-3" required>
+
+    <label>Telefone</label>
+    <input type="text" name="telefone" class="form-control mb-3" required>
+
+    <label>Endereço</label>
+    <input type="text" name="endereco" class="form-control mb-3">
+
+    <label>Data de nascimento</label>
+    <input type="date" name="nascimento" class="form-control mb-3">
+
+    <label>CPF</label>
+    <input type="text" name="cpf" class="form-control mb-3" required>
+
+    <label>RG</label>
+    <input type="text" name="rg" class="form-control mb-3">
+
+    <label>Estado Civil</label>
+    <select name="estadoCivil" class="form-control mb-3">
+        <option>Solteiro</option>
+        <option>Casado</option>
+        <option>Divorciado</option>
+        <option>Viúvo</option>
+    </select>
+
+    <label>Congregação</label>
+    <select name="congregacao" class="form-control mb-3" required>
+        <option>Caminho do Sol</option>
+        <option>Matriz</option>
+        <option>Engenho d'Água</option>
+    </select>
+
+    <label>Ministério</label>
+    <input type="text" name="ministerio" class="form-control mb-3">
+
+    <label>Batismo</label>
+    <select name="batismo" class="form-control mb-3">
+        <option>SIM</option>
+        <option>NÃO</option>
+    </select>
+
+    <button class="btn btn-success w-100">Enviar Pré-Cadastro</button>
+
+</form>

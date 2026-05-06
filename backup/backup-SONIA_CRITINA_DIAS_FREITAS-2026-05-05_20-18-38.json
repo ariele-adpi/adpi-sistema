@@ -1,0 +1,28 @@
+[
+  {
+    "nome": "SONIA CRITINA DIAS FREITAS",
+    "telefone": "1195364875",
+    "endereco": "RUA FRANÇA 58",
+    "nascimento": "1968-03-25",
+    "cpf": "45826958958",
+    "rg": "58421586",
+    "estadoCivil": "CASADO",
+    "congregacao": "MATRIZ",
+    "ministerio": "membro",
+    "batismo": "SIM",
+    "foto": "1774397929943-133913836675872287.jpg"
+  },
+  {
+    "nome": "ARIELE FREITAS",
+    "telefone": "85146324",
+    "endereco": "RUA REINO VERDE 25",
+    "nascimento": "0001-02-23",
+    "cpf": "",
+    "rg": "",
+    "estadoCivil": "SOLTEIRO",
+    "congregacao": "CAMINHO DO SOL",
+    "ministerio": "OBREIO ",
+    "batismo": "NÃO",
+    "foto": "sem-foto.png"
+  }
+]

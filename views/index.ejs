@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema ADPI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .topo{
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .topo h1{
+            font-weight: bold;
+        }
+
+        .card-painel{
+            border: none;
+            border-radius: 18px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            transition: transform 0.2s ease;
+        }
+
+        .card-painel:hover{
+            transform: translateY(-5px);
+        }
+
+        .bg-azul{
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .bg-verde{
+            background: linear-gradient(135deg, #22c55e, #15803d);
+        }
+
+        .bg-laranja{
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .botoes a{
+            margin: 5px;
+            min-width: 180px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .box-grafico{
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+<div class="text-center mb-4">
+    <img src="/logo.jpg" alt="Logo ADPI" style="height: 110px;">
+    <h4 class="text-light mt-2">Sistema de Gestão - ADPI</h4>
+</div>
+    <div class="topo">
+        <h1>SISTEMA ADPI</h1>
+        <h4>Painel Administrativo</h4>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card card-painel bg-azul text-center p-4">
+                <h3>👥</h3>
+                <h5>Total de Membros</h5>
+                <h2><%= totalMembros %></h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card card-painel bg-verde text-center p-4">
+                <h3>⛪</h3>
+                <h5>Congregações</h5>
+                <h2><%= Object.keys(congregacoes).length %></h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/aniversariantes" style="text-decoration:none;">
+                <div class="card card-painel bg-laranja text-center p-4">
+                    <h3>🎂</h3>
+                    <h5>Aniversariantes do Mês</h5>
+                    <h2><%= totalAniversariantes %></h2>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5 botoes">
+        <a href="/cadastro" class="btn btn-success btn-lg">Novo Cadastro</a>
+
+        <a href="/pre-cadastro" class="btn btn-warning btn-lg text-dark">
+            Pré-Cadastro
+        </a>
+
+        <a href="/visitantes" class="btn btn-info btn-lg text-white">
+            Visitantes
+        </a>
+
+        <a href="/membros" class="btn btn-primary btn-lg">Ver Membros</a>
+
+        <a href="/backups" class="btn btn-dark btn-lg">Ver Backups</a>
+
+        <a href="/logout" class="btn btn-danger btn-lg">Sair</a>
+    </div>
+
+    <div class="box-grafico mt-5 p-4">
+        <h4 class="text-center mb-4">📊 Membros por Congregação</h4>
+        <canvas id="graficoMembros"></canvas>
+    </div>
+
+    <footer style="
+        background: rgba(0,0,0,0.3);
+        text-align:center;
+        padding:15px;
+        color:white;
+        margin-top:40px;
+        border-radius:10px;
+    ">
+        Sistema ADPI © 2026 | Igreja Pentecostal 🙏
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script id="dadosCongregacoes" type="application/json">
+<%- JSON.stringify(congregacoes) %>
+</script>
+
+<script>
+const congregacoes = JSON.parse(
+    document.getElementById("dadosCongregacoes").textContent
+);
+
+const nomes = Object.keys(congregacoes);
+const valores = Object.values(congregacoes);
+
+const ctx = document.getElementById("graficoMembros");
+
+new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: nomes,
+        datasets: [{
+            label: "Membros por Congregação",
+            data: valores,
+            backgroundColor: [
+                "#3b82f6",
+                "#22c55e",
+                "#f59e0b",
+                "#ef4444",
+                "#8b5cf6",
+                "#06b6d4"
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
