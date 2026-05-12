@@ -138,9 +138,9 @@ form button {
     </div>
 
     <script>
-
 const telefoneInput = document.querySelector('input[name="telefone"]');
 const cpfInput = document.querySelector('input[name="cpf"]');
+const rgInput = document.querySelector('input[name="rg"]');
 
 telefoneInput.addEventListener('input', (e) => {
     let valor = e.target.value.replace(/\D/g, '');
@@ -157,6 +157,15 @@ cpfInput.addEventListener('input', (e) => {
     valor = valor.replace(/(\d{3})(\d)/, '$1.$2');
     valor = valor.replace(/(\d{3})(\d)/, '$1.$2');
     valor = valor.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+
+    e.target.value = valor;
+});
+rgInput.addEventListener('input', (e) => {
+    let valor = e.target.value.replace(/\D/g, '');
+
+    valor = valor.replace(/(\d{2})(\d)/, '$1.$2');
+    valor = valor.replace(/(\d{3})(\d)/, '$1.$2');
+    valor = valor.replace(/(\d{3})(\d{1})$/, '$1-$2');
 
     e.target.value = valor;
 });
