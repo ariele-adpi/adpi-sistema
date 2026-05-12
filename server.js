@@ -1,12 +1,28 @@
+require('dotenv').config()
+const bcrypt = require('bcrypt')
 const fs = require("fs");
 const path = require("path");
 const express = require("express");
+const helmet = require('helmet')
+const rateLimit = require('express-rate-limit')
 const bodyParser = require("body-parser");
 const multer = require("multer");
 const session = require("express-session");
 const QRCode = require("qrcode");
+
 const app = express();
+
+app.use(helmet())
+
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100
+})
+
+app.use(limiter)
+
 const port = 3000;
+
 const caminhoVisitantes = path.join(__dirname, "visitantes.json");
 const caminhoMembros = path.join(__dirname, "membros.json");
 
@@ -72,7 +88,7 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 app.use(session({
-    secret: "adpi",
+  secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true
 }));
@@ -326,11 +342,17 @@ app.get("/login", (req, res) => {
     res.render("login", { erro: null });
 });
 
-app.post("/login", (req, res) => {
+app.post("/login", async (req, res) => {
     const usuario = req.body.usuario;
     const senha = req.body.senha;
 
-    if (usuario === "ADPI_Itatiba" && senha === "24032011") {
+    const usuarioCorreto = "ADPI_Itatiba";
+
+    const senhaHash = "$2b$10$JKYhvJ1ppL4aXMl64Sx.muyK9bPI8H0o0hitGqQggEzElJ3EdSC5e";
+
+    const senhaCorreta = await bcrypt.compare(senha, senhaHash);
+
+    if (usuario === usuarioCorreto && senhaCorreta) {
         req.session.logado = true;
         res.redirect("/");
     } else {

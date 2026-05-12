@@ -1,50 +1,142 @@
-<form action="/pre-cadastro-publico" method="POST" enctype="multipart/form-data">
+<!DOCTYPE html>
+<html lang="pt-BR">
 
-    <label>Foto</label>
-    <input type="file" name="foto" class="form-control mb-3">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <label>Nome completo</label>
-    <input type="text" name="nome" class="form-control mb-3" required>
+    <title>Pré-Cadastro</title>
 
-    <label>Telefone</label>
-    <input type="text" name="telefone" class="form-control mb-3" required>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
 
-    <label>Endereço</label>
-    <input type="text" name="endereco" class="form-control mb-3">
+        .form-container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
 
-    <label>Data de nascimento</label>
-    <input type="date" name="nascimento" class="form-control mb-3">
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+form {
+    width: 100%;
+}
 
-    <label>CPF</label>
-    <input type="text" name="cpf" class="form-control mb-3" required>
+form label {
+    display: block;
+    margin-top: 15px;
+}
 
-    <label>RG</label>
-    <input type="text" name="rg" class="form-control mb-3">
+form input,
+form select,
+form button {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+}
 
-    <label>Estado Civil</label>
-    <select name="estadoCivil" class="form-control mb-3">
-        <option>Solteiro</option>
-        <option>Casado</option>
-        <option>Divorciado</option>
-        <option>Viúvo</option>
-    </select>
+        label {
+            font-size: 20px;
+            font-weight: bold;
+        }
 
-    <label>Congregação</label>
-    <select name="congregacao" class="form-control mb-3" required>
-        <option>Caminho do Sol</option>
-        <option>Matriz</option>
-        <option>Engenho d'Água</option>
-    </select>
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 16px;
+            font-size: 20px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
 
-    <label>Ministério</label>
-    <input type="text" name="ministerio" class="form-control mb-3">
+        button {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-    <label>Batismo</label>
-    <select name="batismo" class="form-control mb-3">
-        <option>SIM</option>
-        <option>NÃO</option>
-    </select>
+        button:hover {
+            background: #0b5ed7;
+        }
+    </style>
+</head>
 
-    <button class="btn btn-success w-100">Enviar Pré-Cadastro</button>
+<body>
 
-</form>
+    <div class="form-container">
+
+        <h1>Pré-Cadastro</h1>
+
+        <form action="/pre-cadastro-publico" method="POST" enctype="multipart/form-data">
+
+            <label>Foto</label>
+            <input type="file" name="foto">
+
+            <label>Nome completo</label>
+            <input type="text" name="nome" required>
+
+            <label>Telefone</label>
+            <input type="text" name="telefone" required>
+
+            <label>Endereço</label>
+            <input type="text" name="endereco">
+
+            <label>Data de nascimento</label>
+            <input type="date" name="nascimento">
+
+            <label>CPF</label>
+            <input type="text" name="cpf" required>
+
+            <label>RG</label>
+            <input type="text" name="rg">
+
+            <label>Estado Civil</label>
+            <select name="estadoCivil">
+                <option>Solteiro</option>
+                <option>Casado</option>
+                <option>Divorciado</option>
+                <option>Viúvo</option>
+            </select>
+
+            <label>Congregação</label>
+            <select name="congregacao" required>
+                <option>Caminho do Sol</option>
+                <option>Matriz</option>
+                <option>Engenho d'Água</option>
+            </select>
+
+            <label>Ministério</label>
+            <input type="text" name="ministerio">
+
+            <label>Batismo</label>
+            <select name="batismo">
+                <option>SIM</option>
+                <option>NÃO</option>
+            </select>
+
+            <button type="submit">
+                Enviar Pré-Cadastro
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
